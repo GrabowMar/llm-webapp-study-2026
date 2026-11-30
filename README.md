@@ -126,3 +126,20 @@ zstd -dc runs/<model>/<task>__<id>/transcript/calls.jsonl.zst | head -1 | python
 MIT, see `LICENSE`. It covers the data, tables and documentation in this repository, including the
 generated application code. Third-party material quoted in the transcripts (package manager output,
 library source excerpts) remains under its own terms.
+
+## Analysis notebook
+
+`analysis/study_analysis.ipynb` reproduces the tables and figures of the paper (code composition,
+findings by severity and by tool, scanner alerts, attack probes, response times, acceptance-check
+results with the Friedman and pairwise Wilcoxon tests, the TOPSIS/WSM ranking, correlations, the
+deployment matrix and the aggregate figures). Its last cell checks the main numbers against the
+values reported in the paper.
+
+```
+pip install -r analysis/requirements.txt
+cd analysis && jupyter notebook study_analysis.ipynb
+```
+
+The notebook reads the tables in `analysis/data/`, which cover the complete final cohort of
+**300 applications** (10 models x 30 templates, generated 2026-11-09 to 2026-11-17). The files at
+the top level of this repository are the earlier snapshot of 285 applications described above.
