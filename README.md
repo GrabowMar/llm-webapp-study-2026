@@ -14,12 +14,12 @@ This repository holds the data only.
 
 | | |
 |---|---|
-| Apps | 285 (one per model and task; no repeats) |
+| Apps | 300 in the study (10 models x 30 tasks, one per model and task; complete data in `analysis/data/`). The top level of this repository holds the per-run records of the 285 apps of the 13 November snapshot |
 | Tasks | 30, each with a written specification, an API contract and acceptance checks (`task.json` in every run folder) |
 | Stack | Flask backend + React frontend, from the starter `flask-react-minimal@1` |
 | Harness | `opencode/1.18.35`, agentic, behind a recording gateway |
 | Budget | 60 model requests per run, identical for every model |
-| Generated | 2026-11-09 to 2026-11-11 |
+| Generated | 2026-11-09 to 2026-11-17 (snapshot at the top level: 2026-11-09 to 2026-11-11) |
 
 | Model | Route | Apps | Tested | Build fail | Start fail | Cut off at the request cap |
 |---|---|---|---|---|---|---|
@@ -34,7 +34,12 @@ This repository holds the data only.
 | Qwen 3.8 Flash | OpenCode Go | 30 | 28 | 2 | 0 | 21 |
 | GPT-6.1 Sol | OpenRouter | 17 | 17 | 0 | 0 | 5 |
 
-These counts can be recomputed from `evaluations.csv` (`outcome`, `truncated`).
+These counts describe the snapshot of 285 apps and can be recomputed from `evaluations.csv` (`outcome`,
+`truncated`). After the snapshot the GPT-6.1 Sol arm was completed (13 more apps, 17 November) and two
+workspaces without usable output were added to the cohort, which gives the 300 apps analysed in the paper:
+291 tested, 6 build failures, 1 start failure, 2 without usable output. One row per app of the complete
+cohort is in `analysis/data/apps.csv`; its acceptance checks, attack probes, scanner alerts and tool
+findings are in the other files of `analysis/data/`. Run folders exist for the 285 snapshot apps only.
 
 ## Read this before comparing models
 
@@ -43,7 +48,8 @@ These counts can be recomputed from `evaluations.csv` (`outcome`, `truncated`).
   finished work. `truncated` marks the affected runs; report them separately.
 - **One app per model and task.** Run-to-run variation cannot be separated from model differences.
   Task explains more of the variance in pass rate than model does.
-- **GPT-6.1 Sol covers 17 of the 30 tasks.** That arm was stopped early for cost.
+- **GPT-6.1 Sol covers 17 of the 30 tasks in the snapshot.** That arm was stopped for cost and completed on
+  17 November; all 30 tasks are in `analysis/data/`.
 - **Model and route are confounded.** The three routes do not support the same request options.
 - **Security findings are unverified tool output.** No injection vulnerability was confirmed by
   hand in any app. The ZAP SQL injection alerts that were checked were false positives. Wapiti rows
@@ -143,3 +149,24 @@ cd analysis && jupyter notebook study_analysis.ipynb
 The notebook reads the tables in `analysis/data/`, which cover the complete final cohort of
 **300 applications** (10 models x 30 templates, generated 2026-11-09 to 2026-11-17). The files at
 the top level of this repository are the earlier snapshot of 285 applications described above.
+
+## Independent check, AI review and benchmark ratings
+
+Three scripts in `analysis/` re-compute what the paper reports without sharing code with the notebook:
+
+| Script | Needs | What it does | Writes |
+|---|---|---|---|
+| `verify.py` | numpy, scipy | Re-computes every reported statistic from `data/apps.csv`, `checks.csv` and `probes.csv` and compares it with the paper; permutation p-values over the ten models are exact | `data/verify.json` |
+| `ai_review_analysis.py` | standard library | Compares the LLM-based review of all 300 apps (Claude Haiku 5.5, one request per app, 2-3 December 2026) with the static tools, the scanners, the acceptance checks and the attack probes | `data/ai_review_summary.json` |
+| `leaderboards.py` | standard library | Relates three LMArena ratings of 8 November 2026 to the outcomes (run `verify.py` first) | `data/leaderboards.json` |
+
+```
+cd analysis && python verify.py && python ai_review_analysis.py && python leaderboards.py
+```
+
+`data/ai_review.json` holds, for each of the 300 apps, the latest completed result of every tool: the
+findings of the AI review (severity, category, title, file, line, rule label, first 400 characters of
+the description) and the located findings of the 34 other tools. `data/models_covariates.json` holds
+the model metadata and ratings as recorded by the platform, and `data/study_constants.json` the number
+of endpoints per task and the per-token prices recorded for five models. Weakness classes of AI-review
+findings are assigned by keywords in the title and rule label; each app was reviewed once.
