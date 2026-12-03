@@ -14,7 +14,7 @@ This repository holds the data only.
 
 | | |
 |---|---|
-| Apps | 300 in the study (10 models x 30 tasks, one per model and task; complete data in `analysis/data/`). The top level of this repository holds the per-run records of the 285 apps of the 13 November snapshot |
+| Apps | 300 in the study (10 models x 30 tasks, one per model and task), each with a run folder under `runs/`. `analysis/data/` covers all 300; the top-level CSV files other than `index.csv`, and `tables/`, describe the 285 apps of the 13 November snapshot |
 | Tasks | 30, each with a written specification, an API contract and acceptance checks (`task.json` in every run folder) |
 | Stack | Flask backend + React frontend, from the starter `flask-react-minimal@1` |
 | Harness | `opencode/1.18.35`, agentic, behind a recording gateway |
@@ -39,7 +39,8 @@ These counts describe the snapshot of 285 apps and can be recomputed from `evalu
 workspaces without usable output were added to the cohort, which gives the 300 apps analysed in the paper:
 291 tested, 6 build failures, 1 start failure, 2 without usable output. One row per app of the complete
 cohort is in `analysis/data/apps.csv`; its acceptance checks, attack probes, scanner alerts and tool
-findings are in the other files of `analysis/data/`. Run folders exist for the 285 snapshot apps only.
+findings are in the other files of `analysis/data/`. Run folders exist for all 300 apps. The 15 added after the snapshot
+have no `transcript/` folder (their transcripts were not exported) and appear in `index.csv` but not in the other top-level CSV files.
 
 ## Read this before comparing models
 
@@ -79,7 +80,7 @@ runs/<model>/<task>__<run id prefix>/
   resolved_lock.json  the dependency lock used for the build
   run.json          run record
   evaluation.json   build / start / test stages and per-check results of the evaluation in effect
-  transcript/
+  transcript/       (the 285 snapshot apps only)
     trajectory.json       parsed agent steps, tool calls, edits and shell commands
     calls.jsonl.zst       every model request and response through the gateway (zstd-compressed JSON lines)
     gateway_events.jsonl  gateway lifecycle and budget events
@@ -107,8 +108,10 @@ is the label the tool itself printed.
   environments and, in one case, a browser cache inside the app folder (53 directories, about
   790 MB). They are listed in `excluded_dirs.csv`, and every one of their files still appears in the
   run's `files.csv` with its hash. The analyzers did not report findings in them.
-- **Transcripts are from the attempt that produced the app.** 13 runs have two attempts;
-  `index.csv` gives the attempt count and which attempt is included.
+- **Transcripts are from the attempt that produced the app.** 14 runs were repeated after a provider error;
+  `index.csv` gives the attempt count and which attempt is included. Eleven runs were restarted after an
+  infrastructure error on 9-10 November; their first attempt left no record, and `index.csv` counts it for one of them
+  (MiniMax M3, `crud_todo_list`).
 - **Findings are the latest result of each tool for each app**, which is what the tables count.
   Earlier pilot and superseded analysis runs are not included.
 - **Evaluations are the one in effect** for each run (suite `eval-v2@2`).

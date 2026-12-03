@@ -1,0 +1,24 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+
+@theme {
+  --font-sans: "Inter Variable", "Segoe UI", Arial, sans-serif;
+  --color-ink: #283d34;
+  --color-muted: #83877e;
+  --color-paper: #f8f9f5;
+  --color-green: #315b46;
+  --color-lime: #dae9c5;
+  --animate-appear: appear 180ms ease-out;
+  @keyframes appear {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+@layer base {
+  body { @apply m-0 bg-paper font-sans text-ink antialiased; }
+  button, a, input, select, textarea { @apply outline-none focus-visible:ring-2 focus-visible:ring-green/50 focus-visible:ring-offset-2; }
+  button:not(:disabled), select { @apply cursor-pointer; }
+  button:disabled { @apply cursor-not-allowed; }
+  ::selection { @apply bg-lime text-ink; }
+}

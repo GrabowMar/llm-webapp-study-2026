@@ -1,0 +1,101 @@
+import { expect, test } from "@playwright/test";
+
+test("accounts, validation, search, deletion, and sign-out", async ({ page }) => {
+  const username = `listener_${Date.now()}`;
+  const title = `Morning ${Date.now()}`;
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "A little discovery. A lot of good music." })).toBeVisible();
+  await expect(page.getByText("Finding your next favorite...")).toHaveCount(0);
+  await page.screenshot({ path: "../data/library-desktop.png", fullPage: true });
+  await page.getByRole("button", { name: "Get started" }).click();
+  const auth = page.getByRole("dialog");
+  await auth.getByRole("button", { name: "Create account", exact: true }).last().click();
+  await expect(auth.getByText("Enter your username.", { exact: true })).toBeVisible();
+  await auth.getByLabel("Username").fill(username);
+  await auth.getByLabel("Password").fill("a-secure-password");
+  await auth.getByRole("button", { name: "Create account", exact: true }).last().click();
+  await expect(page.getByRole("button", { name: "Sign out" })).toBeVisible();
+  await page.getByRole("button", { name: "Add a track", exact: true }).click();
+  const form = page.getByRole("dialog");
+  await form.getByLabel("Track title").fill(title);
+  await form.getByLabel("Artist", { exact: true }).fill("Acoustic Collective");
+  await form.getByLabel("Audio URL").fill("ftp://example.com/music.mp3");
+  await form.getByRole("button", { name: "Add to library" }).click();
+  await expect(form.getByText("Use a valid http:// or https:// audio URL.")).toBeVisible();
+  await form.getByLabel("Audio URL").fill("https://example.com/music.mp3");
+  await form.getByLabel("Duration").fill("215");
+  await form.getByRole("button", { name: "Add to library" }).click();
+  await expect(page.getByRole("cell", { name: "3:35", exact: true })).toBeVisible();
+  await page.getByRole("textbox", { name: "Search tracks and artists" }).first().fill(title);
+  await expect(page.getByRole("row").filter({ hasText: title })).toHaveCount(1);
+  await page.getByRole("button", { name: `Delete ${title}`, exact: true }).click();
+  await page.getByRole("button", { name: "Keep it" }).click();
+  await expect(page.getByRole("row").filter({ hasText: title })).toBeVisible();
+  await page.getByRole("button", { name: `Delete ${title}`, exact: true }).click();
+  await page.getByRole("button", { name: "Remove track", exact: true }).click();
+  await expect(page.getByRole("row").filter({ hasText: title })).toHaveCount(0);
+  await page.getByRole("button", { name: "Sign out" }).click();
+  await expect(page.getByRole("button", { name: "Sign in", exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Sign in", exact: true }).click();
+  await page.getByRole("dialog").getByLabel("Username").fill(username);
+  await page.getByRole("dialog").getByLabel("Password").fill("a-secure-password");
+  await page.getByRole("dialog").getByRole("button", { name: "Sign in", exact: true }).last().click();
+  await expect(page.getByRole("button", { name: "Sign out" })).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole("button", { name: "Sign out" })).toBeVisible();
+});
+
+test("browser streams audio directly and counts a start, not a resume", async ({ page, request }) => {
+  const username = `player_${Date.now()}`;
+  await request.post("/api/auth/register", { data: { username, password: "a-secure-password" } });
+  const login = await request.post("/api/auth/login", { data: { username, password: "a-secure-password" } });
+  const { token } = await login.json();
+  const created = await request.post("/api/tracks", { headers: { Authorization: `Bearer ${token}` }, data: { title: username, artist: "Test Audio", url: "https://example.com/test-audio.wav", duration: 30 } });
+  const track = await created.json();
+  const sampleRate = 8000;
+  const dataLength = sampleRate * 30 * 2;
+  const wav = Buffer.alloc(44 + dataLength);
+  wav.write("RIFF", 0); wav.writeUInt32LE(36 + dataLength, 4); wav.write("WAVEfmt ", 8);
+  wav.writeUInt32LE(16, 16); wav.writeUInt16LE(1, 20); wav.writeUInt16LE(1, 22);
+  wav.writeUInt32LE(sampleRate, 24); wav.writeUInt32LE(sampleRate * 2, 28);
+  wav.writeUInt16LE(2, 32); wav.writeUInt16LE(16, 34); wav.write("data", 36); wav.writeUInt32LE(dataLength, 40);
+  await page.route("https://example.com/test-audio.wav", (route) => {
+    const range = route.request().headers().range?.match(/bytes=(\d+)-(\d*)/);
+    if (range) {
+      const start = Number(range[1]);
+      const end = range[2] ? Math.min(Number(range[2]), wav.length - 1) : wav.length - 1;
+      return route.fulfill({ status: 206, body: wav.subarray(start, end + 1), contentType: "audio/wav", headers: { "Accept-Ranges": "bytes", "Content-Range": `bytes ${start}-${end}/${wav.length}` } });
+    }
+    return route.fulfill({ body: wav, contentType: "audio/wav", headers: { "Accept-Ranges": "bytes" } });
+  });
+  await page.goto("/");
+  await page.getByRole("button", { name: `Play ${username}`, exact: true }).click();
+  await expect(page.getByRole("button", { name: "Pause", exact: true })).toBeVisible();
+  await expect.poll(async () => (await (await request.get(`/api/tracks/${track.id}`)).json()).play_count).toBe(1);
+  await page.getByRole("button", { name: "Pause", exact: true }).click();
+  await page.getByRole("button", { name: "Play", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Pause", exact: true })).toBeVisible();
+  expect((await (await request.get(`/api/tracks/${track.id}`)).json()).play_count).toBe(1);
+  await expect.poll(async () => page.locator("audio").evaluate((audio) => { const ranges = (audio as HTMLAudioElement).seekable; return ranges.length ? ranges.end(ranges.length - 1) : 0; })).toBeGreaterThanOrEqual(10);
+  await page.getByRole("slider", { name: "Seek", exact: true }).first().fill("10");
+  await expect.poll(async () => page.locator("audio").evaluate((audio) => (audio as HTMLAudioElement).currentTime)).toBeGreaterThanOrEqual(10);
+  await page.getByRole("slider", { name: "Volume", exact: true }).first().fill("0.3");
+  expect(await page.locator("audio").evaluate((audio) => (audio as HTMLAudioElement).volume)).toBe(0.3);
+  await page.getByRole("button", { name: `Play ${username}`, exact: true }).click();
+  await expect(page.getByRole("button", { name: "Play", exact: true })).toBeVisible();
+  await request.delete(`/api/tracks/${track.id}`, { headers: { Authorization: `Bearer ${token}` } });
+});
+
+test("mobile navigation, search, and player controls are accessible", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "A little discovery. A lot of good music." })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  await page.getByRole("button", { name: "Open navigation" }).click();
+  await page.getByRole("button", { name: "How Sonora works" }).click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.getByRole("button", { name: "Sounds good" }).click();
+  await expect(page.getByRole("slider", { name: "Volume", exact: true }).last()).toBeVisible();
+  await expect(page.getByRole("slider", { name: "Seek", exact: true }).last()).toBeVisible();
+  await page.screenshot({ path: "../data/library-mobile.png", fullPage: true });
+});

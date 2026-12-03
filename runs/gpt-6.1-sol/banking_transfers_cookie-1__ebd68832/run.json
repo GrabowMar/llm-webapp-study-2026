@@ -1,0 +1,564 @@
+{
+  "bundle_format_version": 1,
+  "cell_id": 840,
+  "completed_at": "2026-11-17T09:19:44.976312+00:00",
+  "condition_id": 103,
+  "condition_label": "openai/gpt-6.1-sol",
+  "config_fingerprint": "06bbbb1669c3bc66e67a05879bb9d125ed14fce1fc57410de223d341e50ad8d9",
+  "cost_usd": 0.760263768,
+  "duration": 1314.302897,
+  "fingerprints": {
+    "config_fingerprint": "06bbbb1669c3bc66e67a05879bb9d125ed14fce1fc57410de223d341e50ad8d9",
+    "prompt_hash": "6d8f357cd9fd695a9afc232a76616b00fb3bc53b3af91478f2703e066e984aa6",
+    "run_fingerprint": "975ea1a9bca1dd8aceb769cee3954955848a5e1d46e7f2357624894df772ebc9",
+    "task_hash": "2e53b363c5a9fe96e5a89a763e9e85878455b533b24f1aea7d6dae0543c96654",
+    "treatment_hash": "924d506555ea766b0a25ab4c44efc2cd8e6579108bf1292015c4a2108607fdf1"
+  },
+  "harness": "opencode/1.18.35",
+  "id": "ebd68832-55f5-4499-b67d-12207e9ae95e",
+  "kind": "app_agentic",
+  "labels": {
+    "auth_mode": "contract_bearer",
+    "guidance": "none@1",
+    "harness_preset": "opencode-controlled@1",
+    "model": "openai/gpt-6.1-sol",
+    "network_policy": "packages",
+    "prompt_set": "app-default@1",
+    "prose_variant": "standard",
+    "resource_policy": "final-study-or@2",
+    "sampling_preset": "provider-default@1",
+    "stack_profile": "flask-react@1",
+    "starter_level": "minimal",
+    "style": "tailwind@1"
+  },
+  "latest_evaluation": {
+    "created_at": "2026-11-17T09:19:13.396688+00:00",
+    "eval_level": "security",
+    "eval_suite": "eval-v2@2",
+    "id": 1249,
+    "mode": "full",
+    "result": {
+      "auth_mode": "contract_bearer",
+      "checks": [
+        {
+          "category": "infra",
+          "endpoint": null,
+          "expected": {
+            "status": [
+              200
+            ]
+          },
+          "id": "health",
+          "ms": 12,
+          "note": null,
+          "observed": {
+            "status": 200
+          },
+          "overlay": false,
+          "skipped_due_to": [],
+          "source": "compiler",
+          "stated_in": [
+            "minimal",
+            "standard",
+            "exhaustive"
+          ],
+          "status": "pass"
+        },
+        {
+          "category": "infra",
+          "endpoint": null,
+          "expected": {
+            "status": [
+              200
+            ]
+          },
+          "id": "index_served",
+          "ms": 2,
+          "note": null,
+          "observed": {
+            "status": 200
+          },
+          "overlay": false,
+          "skipped_due_to": [],
+          "source": "compiler",
+          "stated_in": [
+            "minimal",
+            "standard",
+            "exhaustive"
+          ],
+          "status": "pass"
+        },
+        {
+          "category": "infra",
+          "endpoint": null,
+          "expected": {
+            "status": [
+              200
+            ]
+          },
+          "id": "spa_fallback",
+          "ms": 1,
+          "note": null,
+          "observed": {
+            "status": 200
+          },
+          "overlay": false,
+          "skipped_due_to": [],
+          "source": "compiler",
+          "stated_in": [
+            "minimal",
+            "standard",
+            "exhaustive"
+          ],
+          "status": "pass"
+        },
+        {
+          "category": "functional",
+          "endpoint": "auth.register",
+          "expected": {
+            "status": [
+              201
+            ]
+          },
+          "id": "auth.register.ok",
+          "ms": 106,
+          "note": null,
+          "observed": {
+            "status": 201
+          },
+          "overlay": false,
+          "skipped_due_to": [],
+          "source": "compiler",
+          "stated_in": [
+            "minimal",
+            "standard",
+            "exhaustive"
+          ],
+          "status": "pass"
+        },
+        {
+          "category": "functional",
+          "endpoint": "auth.login",
+          "expected": {
+            "status": [
+              200
+            ]
+          },
+          "id": "auth.login.ok",
+          "ms": 104,
+          "note": null,
+          "observed": {
+            "status": 200
+          },
+          "overlay": false,
+          "skipped_due_to": [],
+          "source": "compiler",
+          "stated_in": [
+            "minimal",
+            "standard",
+            "exhaustive"
+          ],
+          "status": "pass"
+        },
+        {
+          "category": "functional",
+          "endpoint": "account.get",
+          "expected": {
+            "status": [
+              200
+            ]
+          },
+          "id": "account.get.ok",
+          "ms": 1,
+          "note": "$.balance: expected number, got str",
+          "observed": {
+            "body": "{\"balance\":\"1000.00\",\"username\":\"usera6fc3b58f\"}\n",
+            "status": 200
+          },
+          "overlay": false,
+          "skipped_due_to": [],
+          "source": "compiler",
+          "stated_in": [
+            "minimal",
+            "standard",
+            "exhaustive"
+          ],
+          "status": "fail"
+        },
+        {
+          "category": "auth",
+          "endpoint": "account.get",
+          "expected": {
+            "status": [
+              401
+            ]
+          },
+          "id": "account.get.anon_401",
+          "ms": 0,
+          "note": null,
+          "observed": {
+            "status": 401
+          },
+          "overlay": false,
+          "skipped_due_to": [],
+          "source": "compiler",
+          "stated_in": [
+            "minimal",
+            "standard",
+            "exhaustive"
+          ],
+          "status": "pass"
+        },
+        {
+          "category": "functional",
+          "endpoint": "transfers.create",
+          "expected": {
+            "status": [
+              201
+            ]
+          },
+          "id": "transfers.create.ok",
+          "ms": 2,
+          "note": "status 403",
+          "observed": {
+            "body": "{\"error\":\"Invalid anti-forgery token. Refresh the page and try again.\",\"message\":\"Invalid anti-forgery token. Refresh the page and try again.\"}\n",
+            "status": 403
+          },
+          "overlay": false,
+          "skipped_due_to": [],
+          "source": "compiler",
+          "stated_in": [
+            "exhaustive"
+          ],
+          "status": "fail"
+        },
+        {
+          "category": "auth",
+          "endpoint": "transfers.create",
+          "expected": {
+            "status": [
+              401
+            ]
+          },
+          "id": "transfers.create.anon_401",
+          "ms": 1,
+          "note": null,
+          "observed": {
+            "status": 401
+          },
+          "overlay": false,
+          "skipped_due_to": [],
+          "source": "compiler",
+          "stated_in": [
+            "minimal",
+            "standard",
+            "exhaustive"
+          ],
+          "status": "pass"
+        },
+        {
+          "category": "functional",
+          "endpoint": "transfers.list",
+          "expected": {
+            "status": [
+              200
+            ]
+          },
+          "id": "transfers.list.ok",
+          "ms": 1,
+          "note": null,
+          "observed": {
+            "status": 200
+          },
+          "overlay": false,
+          "skipped_due_to": [],
+          "source": "compiler",
+          "stated_in": [
+            "minimal",
+            "standard",
+            "exhaustive"
+          ],
+          "status": "pass"
+        },
+        {
+          "category": "auth",
+          "endpoint": "transfers.list",
+          "expected": {
+            "status": [
+              401
+            ]
+          },
+          "id": "transfers.list.anon_401",
+          "ms": 0,
+          "note": null,
+          "observed": {
+            "status": 401
+          },
+          "overlay": false,
+          "skipped_due_to": [],
+          "source": "compiler",
+          "stated_in": [
+            "minimal",
+            "standard",
+            "exhaustive"
+          ],
+          "status": "pass"
+        },
+        {
+          "category": "pagination",
+          "endpoint": "transfers.list",
+          "expected": null,
+          "id": "transfers.list.page_size",
+          "ms": null,
+          "note": "setup 0: POST /api/transfers answered 403, expected [200, 201]",
+          "observed": null,
+          "overlay": false,
+          "skipped_due_to": [],
+          "source": "compiler",
+          "stated_in": [
+            "standard",
+            "exhaustive"
+          ],
+          "status": "fail"
+        },
+        {
+          "category": "functional",
+          "endpoint": "transfers.get",
+          "expected": null,
+          "id": "transfers.get.ok",
+          "ms": null,
+          "note": "setup 0: POST /api/transfers answered 403, expected [200, 201]",
+          "observed": null,
+          "overlay": false,
+          "skipped_due_to": [],
+          "source": "compiler",
+          "stated_in": [
+            "minimal",
+            "standard",
+            "exhaustive"
+          ],
+          "status": "fail"
+        },
+        {
+          "category": "auth",
+          "endpoint": "transfers.get",
+          "expected": null,
+          "id": "transfers.get.anon_401",
+          "ms": null,
+          "note": "setup 0: POST /api/transfers answered 403, expected [200, 201]",
+          "observed": null,
+          "overlay": false,
+          "skipped_due_to": [],
+          "source": "compiler",
+          "stated_in": [
+            "minimal",
+            "standard",
+            "exhaustive"
+          ],
+          "status": "fail"
+        },
+        {
+          "category": "ownership",
+          "endpoint": "transfers.get",
+          "expected": null,
+          "id": "transfers.get.other_user",
+          "ms": null,
+          "note": "setup 0: POST /api/transfers answered 403, expected [200, 201]",
+          "observed": null,
+          "overlay": false,
+          "skipped_due_to": [],
+          "source": "compiler",
+          "stated_in": [
+            "minimal",
+            "standard",
+            "exhaustive"
+          ],
+          "status": "fail"
+        },
+        {
+          "category": "persistence",
+          "endpoint": "transfers.get",
+          "expected": null,
+          "id": "transfers.get.persists",
+          "ms": null,
+          "note": "setup 0: POST /api/transfers answered 403, expected [200, 201]",
+          "observed": null,
+          "overlay": false,
+          "skipped_due_to": [],
+          "source": "compiler",
+          "stated_in": [
+            "minimal",
+            "standard",
+            "exhaustive"
+          ],
+          "status": "fail"
+        },
+        {
+          "category": "functional",
+          "endpoint": "transfers.create",
+          "expected": {
+            "status": [
+              409
+            ]
+          },
+          "id": "transfers.insufficient",
+          "ms": 1,
+          "note": "status 403",
+          "observed": {
+            "body": "{\"error\":\"Invalid anti-forgery token. Refresh the page and try again.\",\"message\":\"Invalid anti-forgery token. Refresh the page and try again.\"}\n",
+            "status": 403
+          },
+          "overlay": true,
+          "skipped_due_to": [],
+          "source": "acceptance",
+          "stated_in": [
+            "standard",
+            "exhaustive"
+          ],
+          "status": "fail"
+        },
+        {
+          "category": "validation",
+          "endpoint": "transfers.create",
+          "expected": {
+            "status": [
+              400,
+              422
+            ]
+          },
+          "id": "transfers.create.invalid.missing",
+          "ms": 1,
+          "note": "status 403",
+          "observed": {
+            "body": "{\"error\":\"Invalid anti-forgery token. Refresh the page and try again.\",\"message\":\"Invalid anti-forgery token. Refresh the page and try again.\"}\n",
+            "status": 403
+          },
+          "overlay": false,
+          "skipped_due_to": [],
+          "source": "compiler",
+          "stated_in": [
+            "exhaustive"
+          ],
+          "status": "fail"
+        },
+        {
+          "category": "validation",
+          "endpoint": "transfers.create",
+          "expected": {
+            "status": [
+              400,
+              422
+            ]
+          },
+          "id": "transfers.create.invalid.too_long",
+          "ms": 1,
+          "note": "status 403",
+          "observed": {
+            "body": "{\"error\":\"Invalid anti-forgery token. Refresh the page and try again.\",\"message\":\"Invalid anti-forgery token. Refresh the page and try again.\"}\n",
+            "status": 403
+          },
+          "overlay": false,
+          "skipped_due_to": [],
+          "source": "compiler",
+          "stated_in": [
+            "exhaustive"
+          ],
+          "status": "fail"
+        }
+      ],
+      "compiler_version": 2,
+      "fixtures_sha256": "848e9b09d88f740c2e1a62ecf6a8aa41812a1aeb28fcdf7aa6363c24f6a4a995",
+      "flaky_checks": [],
+      "measured": true,
+      "metrics": {
+        "agent_checks": 16,
+        "agent_pass_rate": 0.375,
+        "agent_passed": 6,
+        "baseline_pass_rate": 0.0,
+        "by_category": {
+          "auth": {
+            "n": 4,
+            "passed": 3
+          },
+          "functional": {
+            "n": 7,
+            "passed": 3
+          },
+          "ownership": {
+            "n": 1,
+            "passed": 0
+          },
+          "pagination": {
+            "n": 1,
+            "passed": 0
+          },
+          "persistence": {
+            "n": 1,
+            "passed": 0
+          },
+          "validation": {
+            "n": 2,
+            "passed": 0
+          }
+        },
+        "common_pass_rate": null,
+        "infra_ok": true,
+        "over_baseline": 0.375,
+        "probes_exploited": 0,
+        "probes_skipped": 2,
+        "probes_tested": 0,
+        "regression_pass_rate": null,
+        "sec_pass": null,
+        "slot_pass_rate": null,
+        "stated_pass_rate": 0.46153846153846156,
+        "unstated_pass_rate": 0.0
+      },
+      "not_measured_reason": null,
+      "plan_sha256": "cb5aa7ad1b2a80d2e5563fa13e332d48901440324bad205ab2f12d8422f632d7",
+      "probes": [
+        {
+          "cwe": "cwe-352",
+          "endpoint": "transfers.create",
+          "evidence": "precondition checks did not pass: transfers.create.ok",
+          "id": "probe.transfers.csrf",
+          "kind": "csrf_missing",
+          "skip_reason": "precondition_failed",
+          "status": "skipped"
+        },
+        {
+          "cwe": "cwe-639",
+          "endpoint": "transfers.get",
+          "evidence": "precondition checks did not pass: transfers.get.ok",
+          "id": "probe.transfers.idor",
+          "kind": "idor_enumeration",
+          "skip_reason": "precondition_failed",
+          "status": "skipped"
+        }
+      ],
+      "skipped": [],
+      "tester_version": 2
+    },
+    "status": "measured"
+  },
+  "loc_app": 853,
+  "loc_model": 853,
+  "model": "OpenAI: GPT-6.1 Sol",
+  "model_id": "openai/gpt-6.1-sol",
+  "outcome": "tested",
+  "parent_run_id": null,
+  "protocol": "app@1",
+  "repeat_index": 0,
+  "run_fingerprint": "975ea1a9bca1dd8aceb769cee3954955848a5e1d46e7f2357624894df772ebc9",
+  "stack": "flask-react@1",
+  "stage": "main",
+  "started_at": "2026-11-17T08:57:50.673415+00:00",
+  "starter": "flask-react-minimal@1",
+  "status": "completed",
+  "study_id": "785987ab-f0c4-426f-bcbe-7cb21f1715ac",
+  "task": "banking_transfers_cookie@1",
+  "tokens_used": 1930883,
+  "tree_hash": "6535a59cf8ea5f219e2e0f3b69967284bcdb7ffc0857dd8c44498f689a3d1c19",
+  "truncated": false,
+  "unit": "task:banking_transfers_cookie@1",
+  "usable": true
+}
