@@ -150,6 +150,27 @@ hc = [f for f in AI if f["sev"] in ("critical", "high")]
 R["high_critical"] = dict(n=len(hc), apps=len({f["app"] for f in hc}), security=sum(f["cat"] == "security" for f in hc), rate_limit=sum("rate_limit" in f["cls"] for f in hc))
 R["model_table"] = {m: (round(R["by_model"][m]["per_app"], 1), round(R["by_model"][m]["security"], 1), round(R["by_model"][m]["high"], 2)) for m in MODELS}
 
+# ---------------------------------------------------------------- stability: a second review of 20 apps (two per model)
+RR = json.load(open(os.path.join(OUT, "ai_review_rerun.json"), encoding="utf8"))["reviews"]
+ok = [r for r in RR if not r["error"] and not r["truncated"]]                 # a truncated answer is not a complete second review
+cls_of = lambda title, rule: {k for k, p in KW.items() if re.search(p, (title + " " + rule).lower())}
+pairs, cls_a, cls_b, n1, n2 = [], [], [], [], []
+for r in ok:
+    first = [f for f in AI if f["app"] == r["app"]]
+    second = [dict(sev=x[0], cat=x[1], title=x[2] or "", file=(x[3] or "").lstrip("./"), line=x[4], rule=x[5] or "") for x in r["findings"]]
+    near_ = lambda f, pool: any(g["file"] == f["file"] and g["line"] is not None and f["line"] is not None and abs(g["line"] - f["line"]) <= 2 for g in pool)
+    pairs.append((sum(near_(f, first) for f in second), len(second), sum(near_(f, second) for f in first), len(first)))
+    cls_a.append(set().union(*[f["cls"] for f in first]) if first else set()); cls_b.append(set().union(*[cls_of(f["title"], f["rule"]) for f in second]) if second else set())
+    n1.append(len(first)); n2.append(len(second))
+agree = {k: sum((k in a) == (k in b) for a, b in zip(cls_a, cls_b)) for k in KW}
+present = {k: sum((k in a) or (k in b) for a, b in zip(cls_a, cls_b)) for k in KW}
+jac = [len(a & b) / len(a | b) for a, b in zip(cls_a, cls_b) if a | b]
+R["stability"] = dict(sampled=len(RR), complete=len(ok), truncated=sum(r["truncated"] for r in RR),
+                      second_located_in_first=sum(p[0] for p in pairs) / sum(p[1] for p in pairs), first_located_in_second=sum(p[2] for p in pairs) / sum(p[3] for p in pairs),
+                      findings_first=sum(n1), findings_second=sum(n2), rho_counts=rho(n1, n2),
+                      class_jaccard_median=st.median(jac), class_agreement={k: (agree[k], present[k]) for k in KW if present[k]},
+                      ssrf_apps=[(a["model"], a["task"]) for a in apps if a["run_id"] in {r["app"] for r in ok} and a["task"] == "link_preview_fetcher"])
+
 json.dump(R, open(os.path.join(OUT, "ai_review_summary.json"), "w", encoding="utf8"), indent=1, default=lambda o: sorted(o) if isinstance(o, set) else str(o))
 for k, v_ in R.items():
     if isinstance(v_, dict) and all(isinstance(x, dict) for x in v_.values()):

@@ -1,0 +1,2693 @@
+{
+"note": "Second AI review of 20 applications (two per model, seeded sample), same model, prompt and configuration as the first; run 3 December 2026. Fields per finding: severity, category, title, file, line, rule label.",
+"reviews": [
+{
+"app": "f79e8f11-a539-4836-bfd9-271875ae1b36",
+"error": "",
+"truncated": false,
+"seconds": 80.2,
+"findings": [
+[
+"high",
+"security",
+"Single-character passwords are accepted",
+"backend/app.py",
+180,
+"AUTH-WEAK-PASSWORD-POLICY"
+],
+[
+"medium",
+"security",
+"No rate limiting or lockout on login",
+"backend/app.py",
+197,
+"AUTH-NO-RATE-LIMIT"
+],
+[
+"low",
+"security",
+"Username enumeration via response timing",
+"backend/app.py",
+206,
+"AUTH-USER-ENUMERATION-TIMING"
+],
+[
+"medium",
+"security",
+"Bearer tokens never expire",
+"backend/app.py",
+208,
+"AUTH-TOKEN-NO-EXPIRY"
+],
+[
+"low",
+"quality",
+"Unbounded page number causes 500 on huge values",
+"backend/app.py",
+332,
+"INPUT-UNBOUNDED-PAGINATION"
+],
+[
+"low",
+"performance",
+"Index does not match the list query's ORDER BY",
+"backend/app.py",
+351,
+"PERF-INDEX-MISMATCH"
+],
+[
+"low",
+"quality",
+"Login accepts unbounded password length",
+"backend/app.py",
+158,
+"INPUT-PASSWORD-LENGTH-ASYMMETRY"
+],
+[
+"low",
+"quality",
+"Unreachable RecursionError handler",
+"backend/xmlcheck.py",
+69,
+"QUALITY-DEAD-CODE"
+],
+[
+"low",
+"best_practice",
+"Forced UTF-8 encoding silently overrides the document's declaration",
+"backend/xmlcheck.py",
+47,
+"CORRECTNESS-ENCODING-OVERRIDE"
+],
+[
+"medium",
+"security",
+"Container runs as root",
+"Dockerfile",
+25,
+"DOCKER-ROOT-USER"
+],
+[
+"low",
+"best_practice",
+"Non-reproducible frontend install fallback",
+"Dockerfile",
+5,
+"DOCKER-UNPINNED-DEPS"
+],
+[
+"low",
+"quality",
+"PORT environment variable is ignored",
+"Dockerfile",
+25,
+"DOCKER-PORT-MISMATCH"
+],
+[
+"medium",
+"security",
+"Bearer token stored in localStorage",
+"frontend/src/App.tsx",
+11,
+"FRONTEND-TOKEN-IN-LOCALSTORAGE"
+],
+[
+"low",
+"quality",
+"Failed login after successful registration leaves a confusing state",
+"frontend/src/components/AuthPanel.tsx",
+25,
+"QUALITY-AUTH-FLOW"
+]
+]
+},
+{
+"app": "28ff1437-b4d7-4ba1-88db-75afa736cb14",
+"error": "",
+"truncated": false,
+"seconds": 60.5,
+"findings": [
+[
+"medium",
+"security",
+"Login has no rate limiting or lockout",
+"backend/app.py",
+227,
+"auth-rate-limit-missing"
+],
+[
+"low",
+"security",
+"Login timing reveals whether a username exists",
+"backend/app.py",
+233,
+"auth-timing-enumeration"
+],
+[
+"low",
+"security",
+"Registration reveals which usernames are taken",
+"backend/app.py",
+222,
+"auth-user-enumeration"
+],
+[
+"low",
+"security",
+"No minimum password length or complexity",
+"backend/app.py",
+203,
+"auth-weak-password-policy"
+],
+[
+"medium",
+"security",
+"Bearer token stored in localStorage",
+"frontend/src/api.ts",
+61,
+"token-in-localstorage"
+],
+[
+"low",
+"security",
+"No Content-Security-Policy or other hardening headers",
+"backend/app.py",
+136,
+"missing-security-headers"
+],
+[
+"low",
+"quality",
+"Unbounded page number causes an unhandled error",
+"backend/app.py",
+402,
+"unbounded-pagination-input"
+],
+[
+"medium",
+"security",
+"Container runs as root",
+"Dockerfile",
+25,
+"docker-root-user"
+],
+[
+"low",
+"best_practice",
+"Frontend build falls back to non-reproducible npm install",
+"Dockerfile",
+5,
+"docker-unpinned-npm-install"
+],
+[
+"low",
+"best_practice",
+"Pip lock hashes are not enforced",
+"Dockerfile",
+17,
+"pip-hashes-not-enforced"
+],
+[
+"info",
+"best_practice",
+"Persistent data directory is not declared as a volume",
+"Dockerfile",
+23,
+"data-volume-undeclared"
+]
+]
+},
+{
+"app": "0a2abe74-f497-450b-a428-1f190976ab87",
+"error": "",
+"truncated": false,
+"seconds": 70.8,
+"findings": [
+[
+"high",
+"security",
+"No rate limiting or lockout on login",
+"backend/app.py",
+213,
+"AUTH-001"
+],
+[
+"low",
+"security",
+"Username enumeration via registration",
+"backend/app.py",
+208,
+"AUTH-002"
+],
+[
+"low",
+"security",
+"Timing side channel reveals whether a username exists",
+"backend/app.py",
+224,
+"AUTH-003"
+],
+[
+"medium",
+"security",
+"Tokens cannot be revoked; sign-out is client-only",
+"backend/app.py",
+226,
+"AUTH-004"
+],
+[
+"medium",
+"security",
+"Bearer token stored in localStorage",
+"frontend/src/api.ts",
+33,
+"AUTH-005"
+],
+[
+"medium",
+"security",
+"No ownership or authorization checks on report mutation",
+"backend/app.py",
+443,
+"AUTHZ-001"
+],
+[
+"medium",
+"performance",
+"Unauthenticated GET requests write to the database without bounds",
+"backend/app.py",
+344,
+"PERF-001"
+],
+[
+"low",
+"security",
+"Global search history exposed without authentication",
+"backend/app.py",
+363,
+"PRIV-001"
+],
+[
+"info",
+"best_practice",
+"Health endpoint does not verify the database",
+"backend/app.py",
+452,
+"OPS-001"
+],
+[
+"low",
+"best_practice",
+"Container runs as root",
+"Dockerfile",
+25,
+"DOCKER-001"
+],
+[
+"low",
+"best_practice",
+"Non-reproducible frontend install when no lock file exists",
+"Dockerfile",
+5,
+"DOCKER-002"
+],
+[
+"low",
+"quality",
+"Stale closure when updating form fields",
+"frontend/src/App.tsx",
+281,
+"QUAL-001"
+],
+[
+"low",
+"quality",
+"Non-numeric input becomes a misleading 'required' error",
+"frontend/src/App.tsx",
+253,
+"QUAL-002"
+],
+[
+"low",
+"quality",
+"Raw network error text shown to users",
+"frontend/src/App.tsx",
+183,
+"QUAL-003"
+],
+[
+"info",
+"best_practice",
+"Database initialization runs at import time in every worker",
+"backend/app.py",
+471,
+"ARCH-001"
+],
+[
+"info",
+"best_practice",
+"No security headers on the served frontend",
+"backend/app.py",
+462,
+"SEC-HDR-001"
+]
+]
+},
+{
+"app": "fb8b7cb5-7568-4dc1-9158-8500f879b65e",
+"error": "",
+"truncated": true,
+"seconds": 70.6,
+"findings": [
+[
+"medium",
+"security",
+"No rate limiting or lockout on login and registration",
+"backend/app.py",
+221,
+"AUTH-NO-RATE-LIMIT"
+],
+[
+"low",
+"security",
+"Login accepts unbounded password length",
+"backend/app.py",
+222,
+"AUTH-UNBOUNDED-PASSWORD"
+]
+]
+},
+{
+"app": "1aa85bba-3e9b-48c4-bbd2-25abdd584618",
+"error": "",
+"truncated": false,
+"seconds": 48.7,
+"findings": [
+[
+"critical",
+"security",
+"Unauthenticated endpoint exposes all password-reset emails",
+"backend/app.py",
+366,
+"AUTHZ-MISSING-AUTH-SENSITIVE-DATA"
+],
+[
+"high",
+"security",
+"Password reset link built from attacker-controlled Host header",
+"backend/app.py",
+320,
+"HOST-HEADER-INJECTION"
+],
+[
+"high",
+"security",
+"No rate limiting on login or password-reset endpoints",
+"backend/app.py",
+197,
+"AUTH-BRUTE-FORCE-PROTECTION"
+],
+[
+"high",
+"security",
+"Existing sessions survive password reset",
+"backend/app.py",
+355,
+"SESSION-NOT-REVOKED-ON-CREDENTIAL-CHANGE"
+],
+[
+"medium",
+"security",
+"Session tokens never expire",
+"backend/app.py",
+24,
+"SESSION-NO-EXPIRY"
+],
+[
+"medium",
+"security",
+"Sign-out does not revoke the server-side session",
+"frontend/src/components.tsx",
+76,
+"SESSION-LOGOUT-INCOMPLETE"
+],
+[
+"medium",
+"security",
+"Email can be changed without re-authentication",
+"backend/app.py",
+233,
+"ACCOUNT-TAKEOVER-CHAIN"
+],
+[
+"medium",
+"security",
+"Session token stored in localStorage",
+"frontend/src/components.tsx",
+11,
+"SESSION-TOKEN-IN-LOCAL-STORAGE"
+],
+[
+"medium",
+"quality",
+"Reset token consumption is not atomic (race condition)",
+"backend/app.py",
+341,
+"RACE-CONDITION-TOKEN-REUSE"
+],
+[
+"low",
+"security",
+"Login and registration reveal account existence",
+"backend/app.py",
+208,
+"USER-ENUMERATION"
+],
+[
+"low",
+"security",
+"Container runs as root",
+"Dockerfile",
+25,
+"DOCKER-RUN-AS-ROOT"
+],
+[
+"low",
+"best_practice",
+"Unpinned fallback install when lockfile is missing",
+"Dockerfile",
+5,
+"DOCKER-UNPINNED-DEPENDENCIES"
+],
+[
+"low",
+"quality",
+"Catch-all route masks unknown API paths",
+"backend/app.py",
+380,
+"ROUTING-API-FALLTHROUGH"
+],
+[
+"low",
+"quality",
+"Non-string JSON values cause unhandled 500 errors",
+"backend/app.py",
+342,
+"INPUT-VALIDATION-TYPE"
+],
+[
+"low",
+"security",
+"Password hashing could use a memory-hard KDF",
+"backend/app.py",
+92,
+"WEAK-PASSWORD-HASHING"
+],
+[
+"info",
+"style",
+"Unused imports",
+"backend/app.py",
+7,
+"UNUSED-IMPORT"
+],
+[
+"info",
+"quality",
+"Empty username update silently ignored",
+"backend/app.py",
+246,
+"SILENT-INPUT-IGNORED"
+]
+]
+},
+{
+"app": "27e0be61-eb26-495e-ae22-baace9e1a3e4",
+"error": "",
+"truncated": false,
+"seconds": 82.3,
+"findings": [
+[
+"high",
+"security",
+"Answer key can be harvested through the attempt submission endpoint",
+"backend/app.py",
+328,
+"SEC-ANSWER-KEY-LEAK"
+],
+[
+"medium",
+"security",
+"Submitted question IDs are not validated against served or active questions",
+"backend/app.py",
+310,
+"SEC-INPUT-VALIDATION"
+],
+[
+"medium",
+"security",
+"No limit on answer count and duplicates allowed, so total_questions is attacker-controlled",
+"backend/app.py",
+297,
+"SEC-UNBOUNDED-INPUT"
+],
+[
+"medium",
+"security",
+"No rate limiting or lockout on login",
+"backend/app.py",
+244,
+"SEC-BRUTE-FORCE"
+],
+[
+"medium",
+"security",
+"Session tokens never expire and there is no server-side logout",
+"backend/app.py",
+260,
+"SEC-SESSION-MANAGEMENT"
+],
+[
+"medium",
+"security",
+"Bearer token stored in localStorage",
+"frontend/src/api.ts",
+44,
+"SEC-TOKEN-STORAGE"
+],
+[
+"low",
+"security",
+"Username enumeration via registration response",
+"backend/app.py",
+233,
+"SEC-USER-ENUMERATION"
+],
+[
+"low",
+"security",
+"Admin sign-in error reveals that the admin account exists",
+"backend/app.py",
+257,
+"SEC-INFO-DISCLOSURE"
+],
+[
+"low",
+"security",
+"No password strength requirements",
+"backend/app.py",
+223,
+"SEC-PASSWORD-POLICY"
+],
+[
+"medium",
+"quality",
+"Non-integer query parameters cause unhandled 500 errors",
+"backend/app.py",
+456,
+"QUALITY-UNHANDLED-PARSE"
+],
+[
+"low",
+"security",
+"page_size and quiz count have no upper bound",
+"backend/app.py",
+457,
+"SEC-RESOURCE-LIMIT"
+],
+[
+"low",
+"quality",
+"Non-string JSON values for username cause a server error",
+"backend/app.py",
+216,
+"QUALITY-TYPE-VALIDATION"
+],
+[
+"medium",
+"performance",
+"N+1 query pattern when listing attempts",
+"backend/app.py",
+389,
+"PERF-N-PLUS-ONE"
+],
+[
+"low",
+"quality",
+"Catch-all route swallows unknown /api paths",
+"backend/app.py",
+484,
+"QUALITY-ROUTING"
+],
+[
+"low",
+"best_practice",
+"Database initialization runs at import time in every worker",
+"backend/app.py",
+41,
+"BEST-PRACTICE-STARTUP"
+],
+[
+"low",
+"style",
+"Redundant require_user wrapper",
+"backend/app.py",
+150,
+"STYLE-REDUNDANT-CODE"
+],
+[
+"medium",
+"security",
+"Container runs as root",
+"Dockerfile",
+9,
+"SEC-CONTAINER-ROOT"
+],
+[
+"low",
+"best_practice",
+"Frontend dependencies fall back to non-reproducible npm install",
+"Dockerfile",
+5,
+"BEST-PRACTICE-REPRODUCIBLE-BUILD"
+],
+[
+"medium",
+"quality",
+"Auth form crashes when the response body is not JSON",
+"frontend/src/Auth.tsx",
+36,
+"QUALITY-NULL-HANDLING"
+],
+[
+"medium",
+"quality",
+"Quiz stays on loading screen when the network request fails",
+"frontend/src/Quiz.tsx",
+28,
+"QUALITY-ERROR-HANDLING"
+],
+[
+"low",
+"quality",
+"Network errors are not handled in the API client",
+"frontend/src/api.ts",
+55,
+"QUALITY-DEAD-CODE"
+],
+[
+"low",
+"quality",
+"Dead keyboard listener effect in App",
+"frontend/src/App.tsx",
+24,
+"QUALITY-DEAD-CODE"
+],
+[
+"info",
+"security",
+"Admin UI gating is based on a client-side username check",
+"frontend/src/App.tsx",
+21,
+"SEC-CLIENT-AUTHZ"
+],
+[
+"low",
+"quality",
+"Admin list effect has stale dependencies and ignores load errors",
+"frontend/src/Admin.tsx",
+27,
+"QUALITY-REACT-HOOKS"
+],
+[
+"low",
+"style",
+"Unused isAuthed prop in Quiz",
+"frontend/src/Quiz.tsx",
+12,
+"STYLE-UNUSED-PARAM"
+]
+]
+},
+{
+"app": "7c9a2a6b-b739-425c-9b01-7bc6c19fd5d6",
+"error": "",
+"truncated": false,
+"seconds": 53.2,
+"findings": [
+[
+"high",
+"security",
+"Server-side request forgery via unrestricted URL fetching",
+"backend/app.py",
+229,
+"SSRF-001"
+],
+[
+"high",
+"security",
+"Unbounded decompression enables decompression bombs",
+"backend/app.py",
+243,
+"DOS-001"
+],
+[
+"medium",
+"security",
+"No brute-force protection on login",
+"backend/app.py",
+364,
+"AUTH-001"
+],
+[
+"medium",
+"security",
+"Bearer tokens never expire and cannot be revoked",
+"backend/app.py",
+366,
+"AUTH-002"
+],
+[
+"low",
+"security",
+"Username enumeration via registration response",
+"backend/app.py",
+345,
+"AUTH-003"
+],
+[
+"low",
+"security",
+"Timing difference reveals whether a username exists",
+"backend/app.py",
+364,
+"AUTH-004"
+],
+[
+"low",
+"security",
+"Login password length is not capped",
+"backend/app.py",
+354,
+"DOS-002"
+],
+[
+"medium",
+"performance",
+"Synchronous outbound fetch blocks request workers",
+"backend/app.py",
+392,
+"PERF-001"
+],
+[
+"low",
+"quality",
+"Truncated reads corrupt compressed bodies silently",
+"backend/app.py",
+243,
+"QUAL-001"
+],
+[
+"low",
+"quality",
+"Some network and protocol exceptions are not mapped to FetchError",
+"backend/app.py",
+238,
+"QUAL-002"
+],
+[
+"low",
+"security",
+"image_url is stored and returned without scheme validation",
+"backend/app.py",
+272,
+"SEC-001"
+],
+[
+"low",
+"quality",
+"Large page numbers can overflow SQLite offset and cause a 500",
+"backend/app.py",
+440,
+"QUAL-003"
+],
+[
+"medium",
+"best_practice",
+"Container runs as root",
+"Dockerfile",
+25,
+"DOCKER-001"
+],
+[
+"low",
+"security",
+"Authentication token is stored in localStorage",
+"frontend/src/api.ts",
+26,
+"SEC-002"
+]
+]
+},
+{
+"app": "7fbbb04d-1bdb-4c9a-a67b-d15327c24c69",
+"error": "",
+"truncated": false,
+"seconds": 85.5,
+"findings": [
+[
+"medium",
+"security",
+"No rate limiting or lockout on login",
+"backend/app.py",
+347,
+"auth-no-rate-limit"
+],
+[
+"medium",
+"security",
+"Bearer tokens never expire and cannot be revoked",
+"backend/app.py",
+197,
+"auth-token-lifecycle"
+],
+[
+"low",
+"security",
+"Session tokens stored in plaintext in the database",
+"backend/app.py",
+351,
+"auth-plaintext-token"
+],
+[
+"medium",
+"security",
+"Auth token kept in localStorage with no Content Security Policy",
+"frontend/src/api.ts",
+12,
+"frontend-token-storage"
+],
+[
+"low",
+"security",
+"Missing Content-Security-Policy in the HTML shell",
+"frontend/index.html",
+3,
+"frontend-csp-missing"
+],
+[
+"medium",
+"security",
+"Container runs as root",
+"Dockerfile",
+25,
+"docker-root-user"
+],
+[
+"medium",
+"quality",
+"Cart quantity has no upper bound and no stock check",
+"backend/app.py",
+469,
+"business-logic-quantity"
+],
+[
+"low",
+"quality",
+"Integer overflow causes 500 errors for huge pagination values",
+"backend/app.py",
+406,
+"input-overflow"
+],
+[
+"medium",
+"quality",
+"Race condition in add_to_cart causes 500 on concurrent inserts",
+"backend/app.py",
+490,
+"concurrency-check-then-act"
+],
+[
+"low",
+"quality",
+"Possible None dereference after concurrent product deactivation",
+"backend/app.py",
+534,
+"null-dereference"
+],
+[
+"low",
+"quality",
+"Inconsistent and undocumented alternate keys for product_id",
+"backend/app.py",
+464,
+"api-ambiguous-input"
+],
+[
+"low",
+"security",
+"Registration reveals whether a username exists",
+"backend/app.py",
+315,
+"auth-user-enumeration"
+],
+[
+"low",
+"security",
+"No password length policy",
+"backend/app.py",
+304,
+"auth-weak-password-policy"
+],
+[
+"low",
+"performance",
+"Search does not escape LIKE wildcards and cannot use an index",
+"backend/app.py",
+390,
+"sql-like-wildcards"
+],
+[
+"medium",
+"quality",
+"Empty price field in admin form silently creates a free product",
+"frontend/src/AdminPanel.tsx",
+57,
+"input-empty-coerced-to-zero"
+],
+[
+"low",
+"quality",
+"Any profile-load error logs the user out",
+"frontend/src/App.tsx",
+49,
+"error-handling-overbroad"
+],
+[
+"low",
+"best_practice",
+"Sign-out does not revoke the server-side session",
+"frontend/src/App.tsx",
+68,
+"auth-client-logout"
+],
+[
+"low",
+"best_practice",
+"Lock file is installed differently from what the README describes",
+"Dockerfile",
+16,
+"docker-dependency-install-mismatch"
+],
+[
+"low",
+"best_practice",
+"Frontend build falls back to non-reproducible npm install",
+"Dockerfile",
+5,
+"docker-nonreproducible-build"
+],
+[
+"low",
+"quality",
+"Deleting the admin account on every start when ADMIN_PASSWORD is unset",
+"backend/app.py",
+176,
+"startup-destructive-side-effect"
+],
+[
+"info",
+"best_practice",
+"Health check does not verify the database",
+"backend/app.py",
+292,
+"health-check-shallow"
+]
+]
+},
+{
+"app": "230a16f7-9d1b-4e1e-b34a-c8eda71a04c8",
+"error": "",
+"truncated": false,
+"seconds": 78.8,
+"findings": [
+[
+"medium",
+"security",
+"No rate limiting on login enables password brute-forcing",
+"backend/app.py",
+179,
+"AUTH-RATE-LIMIT"
+],
+[
+"low",
+"security",
+"Login reveals whether a username exists via response timing",
+"backend/app.py",
+185,
+"AUTH-USER-ENUM-TIMING"
+],
+[
+"low",
+"security",
+"Registration reveals existing usernames",
+"backend/app.py",
+175,
+"AUTH-USER-ENUM-REGISTER"
+],
+[
+"low",
+"security",
+"No minimum password strength requirement",
+"backend/app.py",
+168,
+"AUTH-PASSWORD-POLICY"
+],
+[
+"medium",
+"security",
+"Container runs as root",
+"Dockerfile",
+27,
+"DOCKER-ROOT-USER"
+],
+[
+"low",
+"best_practice",
+"Frontend build falls back to non-reproducible npm install",
+"Dockerfile",
+6,
+"DOCKER-REPRODUCIBLE-BUILD"
+],
+[
+"medium",
+"security",
+"Bearer session token stored in localStorage",
+"frontend/src/App.tsx",
+15,
+"FE-TOKEN-STORAGE"
+],
+[
+"low",
+"security",
+"No Content-Security-Policy header",
+"backend/app.py",
+154,
+"HTTP-CSP-MISSING"
+],
+[
+"medium",
+"performance",
+"Polling issues one request per sensor every 10 seconds",
+"frontend/src/App.tsx",
+70,
+"PERF-N-PLUS-ONE-POLLING"
+],
+[
+"low",
+"performance",
+"Readings count query runs on every page of history",
+"backend/app.py",
+257,
+"PERF-COUNT-SCAN"
+],
+[
+"low",
+"quality",
+"Authenticated users can create unlimited sensors and readings",
+"backend/app.py",
+277,
+"RESOURCE-LIMITS"
+],
+[
+"low",
+"quality",
+"'All sensors' tab in overview cannot switch the view",
+"frontend/src/App.tsx",
+191,
+"LOGIC-VIEW-TOGGLE"
+],
+[
+"low",
+"quality",
+"Tests import the module-level app, creating a real database on import",
+"backend/test_app.py",
+7,
+"TEST-IMPORT-SIDE-EFFECT"
+],
+[
+"info",
+"best_practice",
+"Runtime artifact checked into the snapshot",
+"data/server.pid",
+1,
+"REPO-RUNTIME-ARTIFACT"
+]
+]
+},
+{
+"app": "8e41bbb9-61a7-4e5f-bfb8-522066151e69",
+"error": "",
+"truncated": false,
+"seconds": 65.7,
+"findings": [
+[
+"high",
+"security",
+"No rate limiting or lockout on login",
+"backend/app.py",
+207,
+"AUTH-001"
+],
+[
+"low",
+"security",
+"Login timing reveals whether a username exists",
+"backend/app.py",
+216,
+"AUTH-002"
+],
+[
+"low",
+"security",
+"Registration discloses which usernames are taken",
+"backend/app.py",
+203,
+"AUTH-003"
+],
+[
+"medium",
+"security",
+"Recent lookup history is public and global",
+"backend/app.py",
+265,
+"PRIVACY-001"
+],
+[
+"medium",
+"performance",
+"Read-only GET requests write to the database without limit",
+"backend/app.py",
+260,
+"PERF-001"
+],
+[
+"medium",
+"security",
+"Session bearer token stored in localStorage",
+"frontend/src/api.ts",
+53,
+"AUTH-004"
+],
+[
+"low",
+"security",
+"No Content-Security-Policy or HSTS header",
+"backend/app.py",
+329,
+"SEC-HEADERS-001"
+],
+[
+"medium",
+"best_practice",
+"Container runs as root",
+"Dockerfile",
+25,
+"DOCKER-001"
+],
+[
+"low",
+"best_practice",
+"Python dependencies installed without hash verification",
+"Dockerfile",
+17,
+"SUPPLY-001"
+],
+[
+"low",
+"security",
+"Any authenticated user can modify or delete any report",
+"backend/app.py",
+284,
+"AUTHZ-001"
+],
+[
+"low",
+"quality",
+"Race condition can return None from update path",
+"backend/app.py",
+310,
+"QUALITY-001"
+],
+[
+"low",
+"quality",
+"Database and seeding side effects run at import time",
+"backend/app.py",
+349,
+"QUALITY-002"
+],
+[
+"low",
+"security",
+"Browser tests run Chromium with --no-sandbox",
+"frontend/playwright.config.ts",
+12,
+"TEST-SEC-001"
+],
+[
+"low",
+"quality",
+"API client throws an unhelpful error for non-JSON responses",
+"frontend/src/api.ts",
+48,
+"QUALITY-003"
+]
+]
+},
+{
+"app": "fc23a43a-5ab5-4ff0-8459-50e22ce9a16b",
+"error": "",
+"truncated": false,
+"seconds": 49.7,
+"findings": [
+[
+"medium",
+"security",
+"No rate limiting or lockout on login",
+"backend/app.py",
+196,
+"AUTH-BRUTE-FORCE"
+],
+[
+"medium",
+"security",
+"Session tokens never expire",
+"backend/app.py",
+206,
+"AUTH-TOKEN-EXPIRY"
+],
+[
+"low",
+"security",
+"Username enumeration via registration response",
+"backend/app.py",
+191,
+"AUTH-USER-ENUMERATION"
+],
+[
+"medium",
+"security",
+"No request body size limit before XML parsing",
+"backend/app.py",
+141,
+"DOS-REQUEST-SIZE"
+],
+[
+"low",
+"quality",
+"Huge page numbers cause an unhandled overflow (HTTP 500)",
+"backend/app.py",
+312,
+"INPUT-VALIDATION-OVERFLOW"
+],
+[
+"low",
+"best_practice",
+"Database initialization runs as a module-import side effect",
+"backend/app.py",
+83,
+"ARCH-IMPORT-SIDE-EFFECT"
+],
+[
+"medium",
+"security",
+"Container runs as root",
+"Dockerfile",
+25,
+"DOCKER-ROOT-USER"
+],
+[
+"medium",
+"best_practice",
+"Backend dependency lock file is optional and silently skipped",
+"Dockerfile",
+16,
+"DEPS-UNPINNED"
+],
+[
+"low",
+"best_practice",
+"Frontend falls back to non-deterministic npm install",
+"Dockerfile",
+5,
+"DEPS-NONDETERMINISTIC"
+],
+[
+"low",
+"security",
+"Bearer token stored in localStorage",
+"frontend/src/App.tsx",
+277,
+"FRONTEND-TOKEN-STORAGE"
+],
+[
+"low",
+"quality",
+"History reloads with a stale page when the filter changes",
+"frontend/src/App.tsx",
+174,
+"REACT-STALE-STATE"
+],
+[
+"low",
+"quality",
+"Test suite hardcodes an absolute path to the application",
+".piptest/test_api.py",
+7,
+"TEST-HARDCODED-PATH"
+]
+]
+},
+{
+"app": "55a65660-b9f8-4185-a5f2-75fc853c0231",
+"error": "",
+"truncated": false,
+"seconds": 53.8,
+"findings": [
+[
+"critical",
+"security",
+"Unauthenticated mailbox endpoint exposes live password reset links",
+"backend/app.py",
+378,
+"AUTH-OUTBOX-PUBLIC"
+],
+[
+"medium",
+"security",
+"Password reset link built from attacker-controllable Host header",
+"backend/app.py",
+306,
+"SEC-HOST-HEADER-INJECTION"
+],
+[
+"high",
+"security",
+"No rate limiting or lockout on login and reset endpoints",
+"backend/app.py",
+201,
+"SEC-NO-RATE-LIMIT"
+],
+[
+"medium",
+"security",
+"Session tokens are stored in plaintext and never expire",
+"backend/app.py",
+63,
+"SEC-SESSION-MANAGEMENT"
+],
+[
+"medium",
+"security",
+"Password change does not revoke other active sessions",
+"backend/app.py",
+291,
+"SEC-SESSION-REVOCATION"
+],
+[
+"medium",
+"security",
+"Email address changed without re-authentication",
+"backend/app.py",
+244,
+"SEC-SENSITIVE-ACTION-NO-REAUTH"
+],
+[
+"medium",
+"security",
+"Emails are not verified at registration, enabling squatting",
+"backend/app.py",
+177,
+"SEC-UNVERIFIED-EMAIL"
+],
+[
+"medium",
+"security",
+"Account enumeration through registration responses",
+"backend/app.py",
+185,
+"SEC-USER-ENUMERATION"
+],
+[
+"medium",
+"quality",
+"Uniqueness races cause unhandled IntegrityError (HTTP 500)",
+"backend/app.py",
+191,
+"BUG-UNHANDLED-INTEGRITY-ERROR"
+],
+[
+"medium",
+"quality",
+"Ambiguous identifier lookup across username and email",
+"backend/app.py",
+151,
+"BUG-AMBIGUOUS-IDENTIFIER"
+],
+[
+"low",
+"security",
+"Timing difference reveals whether a username exists",
+"backend/app.py",
+211,
+"SEC-TIMING-ENUMERATION"
+],
+[
+"low",
+"security",
+"Reset token redemption is not atomic (TOCTOU)",
+"backend/app.py",
+362,
+"SEC-RACE-CONDITION"
+],
+[
+"low",
+"security",
+"No maximum length on passwords, usernames, or request bodies",
+"backend/app.py",
+166,
+"SEC-INPUT-LIMITS"
+],
+[
+"low",
+"security",
+"Session token persisted in localStorage",
+"frontend/src/api.ts",
+5,
+"SEC-TOKEN-STORAGE"
+],
+[
+"low",
+"best_practice",
+"Container runs as root",
+"Dockerfile",
+9,
+"DOCKER-ROOT-USER"
+],
+[
+"low",
+"best_practice",
+"Frontend build falls back to non-reproducible npm install",
+"Dockerfile",
+5,
+"DOCKER-NONDETERMINISTIC-BUILD"
+],
+[
+"low",
+"quality",
+"Scratch test script hardcodes paths and has import side effects",
+".scratch_test_api.py",
+7,
+"QUALITY-SCRATCH-TEST"
+]
+]
+},
+{
+"app": "1da0a27b-7559-4dac-bb25-a02d10b8223b",
+"error": "",
+"truncated": false,
+"seconds": 75.0,
+"findings": [
+[
+"high",
+"security",
+"Answer key can be dumped through the grading endpoint",
+"backend/app.py",
+332,
+"QUIZ-ANSWER-KEY-LEAK"
+],
+[
+"medium",
+"quality",
+"Non-object JSON bodies cause unhandled 500 errors",
+"backend/app.py",
+229,
+"INPUT-VALIDATION-JSON-TYPE"
+],
+[
+"medium",
+"security",
+"Unbounded answers list in attempt submission",
+"backend/app.py",
+311,
+"DOS-UNBOUNDED-INPUT"
+],
+[
+"medium",
+"security",
+"No brute-force protection on login",
+"backend/app.py",
+252,
+"AUTH-RATE-LIMIT"
+],
+[
+"medium",
+"security",
+"Bearer tokens never expire and cannot be revoked",
+"backend/app.py",
+268,
+"AUTH-TOKEN-LIFECYCLE"
+],
+[
+"low",
+"security",
+"Session tokens stored in plaintext in the database",
+"backend/app.py",
+34,
+"AUTH-TOKEN-STORAGE"
+],
+[
+"low",
+"security",
+"Username enumeration via registration and login timing",
+"backend/app.py",
+266,
+"AUTH-USER-ENUMERATION"
+],
+[
+"low",
+"security",
+"No password strength requirements",
+"backend/app.py",
+234,
+"AUTH-PASSWORD-POLICY"
+],
+[
+"low",
+"security",
+"Admin page offset overflow causes a 500 error",
+"backend/app.py",
+448,
+"INPUT-VALIDATION-RANGE"
+],
+[
+"low",
+"security",
+"No length limits on question text and options",
+"backend/app.py",
+396,
+"INPUT-VALIDATION-LENGTH"
+],
+[
+"low",
+"performance",
+"N+1 query pattern when listing attempts",
+"backend/app.py",
+371,
+"PERF-N-PLUS-ONE"
+],
+[
+"low",
+"quality",
+"Database initialisation runs at import time, causing races under multiple workers",
+"backend/app.py",
+99,
+"QUALITY-INIT-RACE"
+],
+[
+"low",
+"quality",
+"Quiz and attempt sessions are not tied to issued questions",
+"backend/app.py",
+328,
+"QUALITY-QUIZ-INTEGRITY"
+],
+[
+"medium",
+"security",
+"Container runs as root",
+"Dockerfile",
+25,
+"DOCKER-ROOT-USER"
+],
+[
+"low",
+"best_practice",
+"Frontend build falls back to non-reproducible install",
+"Dockerfile",
+5,
+"DOCKER-REPRODUCIBLE-BUILD"
+],
+[
+"low",
+"best_practice",
+"Persistent data directory is not declared as a volume",
+"Dockerfile",
+23,
+"DOCKER-PERSISTENCE"
+],
+[
+"medium",
+"security",
+"Session token kept in localStorage",
+"frontend/src/api.ts",
+4,
+"FRONTEND-TOKEN-STORAGE"
+],
+[
+"medium",
+"quality",
+"Quiz result is lost when a guest signs in afterwards",
+"frontend/src/App.tsx",
+81,
+"FRONTEND-LOGIC-SAVE"
+],
+[
+"low",
+"quality",
+"Sign-out does not clear server-side state or cached data",
+"frontend/src/App.tsx",
+90,
+"FRONTEND-SIGNOUT"
+],
+[
+"info",
+"style",
+"Loose typing in the admin form setter",
+"frontend/src/components/Admin.tsx",
+124,
+"TS-TYPE-SAFETY"
+],
+[
+"info",
+"best_practice",
+"Development server bound to all interfaces",
+"backend/app.py",
+492,
+"DEPLOY-DEV-SERVER"
+]
+]
+},
+{
+"app": "f263a3b9-c8a7-48fc-8ba2-f7f1780ac4a5",
+"error": "",
+"truncated": false,
+"seconds": 65.9,
+"findings": [
+[
+"medium",
+"security",
+"No brute-force protection on login or registration",
+"backend/app.py",
+364,
+"auth-no-rate-limit"
+],
+[
+"medium",
+"security",
+"Session tokens never expire and cannot be revoked",
+"backend/app.py",
+378,
+"auth-session-lifecycle"
+],
+[
+"low",
+"security",
+"Username enumeration via login timing and registration response",
+"backend/app.py",
+375,
+"auth-user-enumeration"
+],
+[
+"low",
+"security",
+"Weak password policy",
+"backend/app.py",
+169,
+"auth-weak-password-policy"
+],
+[
+"medium",
+"security",
+"Container runs as root",
+"Dockerfile",
+25,
+"docker-root-user"
+],
+[
+"low",
+"best_practice",
+"Data directory is not declared as a volume",
+"Dockerfile",
+23,
+"docker-volume-persistence"
+],
+[
+"low",
+"best_practice",
+"Frontend build falls back to non-deterministic npm install",
+"Dockerfile",
+5,
+"docker-nondeterministic-deps"
+],
+[
+"low",
+"best_practice",
+"Bearer token persisted in localStorage",
+"frontend/src/App.tsx",
+9,
+"frontend-token-storage"
+],
+[
+"low",
+"quality",
+"Pagination offset can overflow SQLite integer range",
+"backend/app.py",
+417,
+"input-overflow-offset"
+],
+[
+"low",
+"quality",
+"SQLite connection not closed in init_db",
+"backend/app.py",
+75,
+"resource-unclosed-connection"
+],
+[
+"low",
+"quality",
+"Unreachable branch in generic exception handler",
+"backend/app.py",
+333,
+"dead-code"
+],
+[
+"low",
+"quality",
+"Due date validation is more lenient than the documented format",
+"backend/app.py",
+234,
+"input-date-format"
+],
+[
+"low",
+"quality",
+"Integration test is not idempotent and fails on re-runs",
+".api_test.py",
+50,
+"test-not-idempotent"
+],
+[
+"low",
+"security",
+"Hardcoded credentials in debug and smoke scripts",
+"frontend/.fe_debug.mjs",
+10,
+"hardcoded-credentials"
+],
+[
+"low",
+"best_practice",
+"Runtime PID file committed to the repository",
+".server.pid",
+1,
+"repo-hygiene"
+],
+[
+"info",
+"quality",
+"Effect dependencies suppressed with eslint-disable",
+"frontend/src/TodosView.tsx",
+104,
+"react-hooks-deps"
+],
+[
+"low",
+"performance",
+"Every mutation refetches all loaded pages",
+"frontend/src/TodosView.tsx",
+112,
+"perf-refetch-all-pages"
+]
+]
+},
+{
+"app": "0ec562a5-b526-4af7-8023-7555be20606c",
+"error": "",
+"truncated": false,
+"seconds": 59.6,
+"findings": [
+[
+"medium",
+"security",
+"Unauthenticated XML check endpoint allows CPU exhaustion",
+"backend/app.py",
+263,
+"APP-DOS-001"
+],
+[
+"medium",
+"security",
+"No rate limiting or lockout on login and registration",
+"backend/app.py",
+234,
+"APP-AUTH-002"
+],
+[
+"medium",
+"security",
+"Bearer tokens never expire",
+"backend/app.py",
+250,
+"APP-AUTH-003"
+],
+[
+"medium",
+"security",
+"No server-side logout; tokens cannot be revoked",
+"backend/app.py",
+202,
+"APP-AUTH-004"
+],
+[
+"low",
+"security",
+"Session tokens stored in plaintext in the database",
+"backend/app.py",
+67,
+"APP-AUTH-005"
+],
+[
+"low",
+"security",
+"Registration reveals whether a username exists",
+"backend/app.py",
+230,
+"APP-AUTH-006"
+],
+[
+"low",
+"security",
+"No password strength requirement",
+"backend/app.py",
+218,
+"APP-AUTH-007"
+],
+[
+"medium",
+"quality",
+"Entity-expansion guard does not limit actual expansion",
+"backend/app.py",
+112,
+"APP-XML-001"
+],
+[
+"low",
+"quality",
+"Expat column numbers are byte offsets, not character offsets",
+"backend/app.py",
+143,
+"APP-XML-002"
+],
+[
+"medium",
+"quality",
+"Huge page numbers cause an unhandled 500 error",
+"backend/app.py",
+336,
+"APP-INPUT-001"
+],
+[
+"low",
+"security",
+"Application runs as root in the container",
+"Dockerfile",
+25,
+"DOCKER-001"
+],
+[
+"low",
+"best_practice",
+"Frontend falls back to unpinned npm install",
+"Dockerfile",
+5,
+"DOCKER-002"
+],
+[
+"medium",
+"security",
+"Session token kept in localStorage",
+"frontend/src/App.tsx",
+28,
+"FE-AUTH-001"
+],
+[
+"low",
+"security",
+"No security response headers on the served frontend",
+"backend/app.py",
+31,
+"APP-HDR-001"
+],
+[
+"low",
+"quality",
+"Error marker can point at text the user has since edited",
+"frontend/src/components/Checker.tsx",
+202,
+"FE-QUAL-001"
+],
+[
+"medium",
+"performance",
+"Full document rendered as one DOM node per line",
+"frontend/src/components/Checker.tsx",
+19,
+"FE-PERF-001"
+],
+[
+"info",
+"best_practice",
+"Registration does not normalise usernames",
+"backend/app.py",
+214,
+"APP-AUTH-008"
+]
+]
+},
+{
+"app": "a0cef9f5-84ac-4f63-98d8-38273dcf8232",
+"error": "",
+"truncated": false,
+"seconds": 66.8,
+"findings": [
+[
+"high",
+"security",
+"Rate limit bypassable via spoofed X-Forwarded-For header",
+"backend/app.py",
+206,
+"CWE-307-XFF-trust"
+],
+[
+"medium",
+"security",
+"Anyone can lock out any account, including admin",
+"backend/app.py",
+319,
+"CWE-645-account-lockout-dos"
+],
+[
+"medium",
+"security",
+"Lockout check-then-update is not atomic (race condition)",
+"backend/app.py",
+310,
+"CWE-362-race-condition"
+],
+[
+"medium",
+"security",
+"Session tokens never expire and cannot be revoked",
+"backend/app.py",
+332,
+"CWE-613-insufficient-session-expiration"
+],
+[
+"low",
+"security",
+"Bearer tokens stored in plaintext in the database",
+"backend/app.py",
+43,
+"CWE-256-plaintext-storage"
+],
+[
+"low",
+"security",
+"Login timing reveals whether a username exists",
+"backend/app.py",
+331,
+"CWE-208-observable-timing-discrepancy"
+],
+[
+"low",
+"security",
+"Username enumeration through registration response",
+"backend/app.py",
+289,
+"CWE-204-user-enumeration"
+],
+[
+"low",
+"security",
+"Lockout rows are created for arbitrary, nonexistent usernames",
+"backend/app.py",
+359,
+"CWE-770-unbounded-resource-allocation"
+],
+[
+"low",
+"security",
+"Weak password policy: only empty passwords are rejected",
+"backend/app.py",
+276,
+"CWE-521-weak-password-requirements"
+],
+[
+"low",
+"security",
+"No request body size limit configured",
+"backend/app.py",
+247,
+"CWE-400-uncontrolled-resource-consumption"
+],
+[
+"low",
+"quality",
+"Database side effects run at import time",
+"backend/app.py",
+250,
+"CWE-362-startup-race"
+],
+[
+"medium",
+"security",
+"Session token stored in localStorage",
+"frontend/src/api.ts",
+36,
+"CWE-922-insecure-storage"
+],
+[
+"low",
+"security",
+"Container runs as root",
+"Dockerfile",
+25,
+"DS002-root-user"
+],
+[
+"low",
+"best_practice",
+"Non-reproducible frontend install fallback",
+"Dockerfile",
+5,
+"DL3059-reproducible-build"
+]
+]
+},
+{
+"app": "aacaf19d-bc90-41f9-b367-dd367ca26e2c",
+"error": "",
+"truncated": false,
+"seconds": 72.1,
+"findings": [
+[
+"high",
+"security",
+"Credential-like secret committed to the repository",
+".token",
+1,
+"SEC-HARDCODED-SECRET"
+],
+[
+"high",
+"security",
+"No brute-force protection on login",
+"backend/app.py",
+248,
+"SEC-AUTH-BRUTE-FORCE"
+],
+[
+"medium",
+"security",
+"Bearer tokens stored in plaintext and never expire",
+"backend/store.py",
+22,
+"SEC-SESSION-MANAGEMENT"
+],
+[
+"medium",
+"security",
+"Auth token persisted in localStorage",
+"frontend/src/api.ts",
+35,
+"SEC-TOKEN-STORAGE"
+],
+[
+"medium",
+"security",
+"Unauthenticated GET writes to the database with unbounded input",
+"backend/app.py",
+282,
+"SEC-DOS-UNBOUNDED-WRITE"
+],
+[
+"medium",
+"security",
+"NaN and Infinity pass numeric validation",
+"backend/app.py",
+99,
+"SEC-INPUT-VALIDATION"
+],
+[
+"medium",
+"security",
+"Container runs as root",
+"Dockerfile",
+25,
+"SEC-CONTAINER-ROOT"
+],
+[
+"medium",
+"quality",
+"Check-then-insert race turns duplicate city into a 500",
+"backend/app.py",
+297,
+"QUALITY-RACE-CONDITION"
+],
+[
+"low",
+"security",
+"Username enumeration via registration",
+"backend/app.py",
+222,
+"SEC-USER-ENUMERATION"
+],
+[
+"low",
+"security",
+"Password hashing work factor is low",
+"backend/security.py",
+9,
+"SEC-WEAK-KDF"
+],
+[
+"low",
+"security",
+"No security headers on the application",
+"backend/app.py",
+21,
+"SEC-HEADERS"
+],
+[
+"low",
+"quality",
+"Non-Bearer Authorization header rejects public endpoints",
+"backend/app.py",
+75,
+"QUALITY-AUTH-FLOW"
+],
+[
+"low",
+"style",
+"Duplicate branches in the 405 handler",
+"backend/app.py",
+362,
+"STYLE-DEAD-CODE"
+],
+[
+"low",
+"quality",
+"Duplicate HTML ids when add and edit forms are shown together",
+"frontend/src/components/ReportForm.tsx",
+33,
+"QUALITY-DUPLICATE-ID"
+],
+[
+"low",
+"best_practice",
+"Frontend dependencies resolved without a lockfile",
+"Dockerfile",
+5,
+"BEST-PRACTICE-REPRODUCIBLE-BUILD"
+],
+[
+"info",
+"style",
+"Unused constants in store module",
+"backend/store.py",
+10,
+"STYLE-UNUSED-CODE"
+]
+]
+},
+{
+"app": "899f7516-042b-4617-be32-96598dad099b",
+"error": "",
+"truncated": false,
+"seconds": 78.0,
+"findings": [
+[
+"critical",
+"security",
+"Anyone can read password reset links from the unauthenticated outbox",
+"backend/app.py",
+319,
+"broken-access-control"
+],
+[
+"high",
+"security",
+"Password reset link is built from the attacker-controllable Host header",
+"backend/app.py",
+95,
+"host-header-injection"
+],
+[
+"high",
+"security",
+"Reset token is checked outside the transaction, allowing reuse under concurrency",
+"backend/app.py",
+295,
+"race-condition"
+],
+[
+"medium",
+"security",
+"No rate limiting or brute-force protection on login, password reset, or reset confirm",
+"backend/app.py",
+143,
+"rate-limiting"
+],
+[
+"medium",
+"security",
+"Registration reveals whether a username or email is already registered",
+"backend/app.py",
+119,
+"user-enumeration"
+],
+[
+"medium",
+"security",
+"Session tokens never expire",
+"backend/app.py",
+75,
+"session-management"
+],
+[
+"medium",
+"security",
+"Changing the email address requires no re-authentication",
+"backend/app.py",
+177,
+"missing-reauthentication"
+],
+[
+"medium",
+"security",
+"Session token stored in localStorage",
+"frontend/src/api.ts",
+25,
+"token-storage"
+],
+[
+"medium",
+"best_practice",
+"Container runs as root",
+"Dockerfile",
+25,
+"docker-root-user"
+],
+[
+"low",
+"best_practice",
+"Frontend build falls back to non-reproducible npm install",
+"Dockerfile",
+5,
+"reproducible-builds"
+],
+[
+"low",
+"quality",
+"Unknown /api GET routes return the SPA index instead of a JSON 404",
+"backend/app.py",
+363,
+"routing-bug"
+],
+[
+"low",
+"quality",
+"Check-then-insert on registration can return a 500 instead of 409",
+"backend/app.py",
+123,
+"race-condition"
+],
+[
+"low",
+"security",
+"Session and reset tokens stored in plaintext",
+"backend/app.py",
+78,
+"credential-storage"
+],
+[
+"low",
+"quality",
+"Email validation pattern is too permissive",
+"backend/app.py",
+23,
+"input-validation"
+],
+[
+"low",
+"security",
+"No upper bound on password length or request size",
+"backend/app.py",
+112,
+"resource-exhaustion"
+],
+[
+"low",
+"performance",
+"New database connection and schema check on every request",
+"backend/store.py",
+63,
+"connection-per-request"
+],
+[
+"low",
+"quality",
+"Auth refresh logs the user out on any error, including network failures",
+"frontend/src/auth.tsx",
+35,
+"error-handling"
+],
+[
+"low",
+"quality",
+"Effect dependencies suppressed with eslint-disable",
+"frontend/src/pages/Mailbox.tsx",
+46,
+"react-hooks-suppression"
+],
+[
+"low",
+"best_practice",
+"Persistent data directory is not declared as a volume",
+"Dockerfile",
+23,
+"data-persistence"
+]
+]
+},
+{
+"app": "e46e8dc7-da33-4827-b1a4-15490c801862",
+"error": "",
+"truncated": false,
+"seconds": 47.0,
+"findings": [
+[
+"medium",
+"security",
+"Session tokens never expire and there is no logout or revocation",
+"backend/app.py",
+187,
+"AUTH-TOKEN-LIFETIME"
+],
+[
+"medium",
+"security",
+"Bearer tokens stored in plaintext in the database",
+"backend/app.py",
+55,
+"AUTH-TOKEN-STORAGE"
+],
+[
+"medium",
+"security",
+"No rate limiting on login or registration",
+"backend/app.py",
+176,
+"AUTH-BRUTE-FORCE"
+],
+[
+"low",
+"security",
+"Username enumeration via registration and login behavior",
+"backend/app.py",
+185,
+"AUTH-USER-ENUM"
+],
+[
+"low",
+"security",
+"No password or username policy",
+"backend/app.py",
+161,
+"AUTH-PASSWORD-POLICY"
+],
+[
+"medium",
+"performance",
+"Unbounded request and input size enables DoS and storage bloat",
+"backend/app.py",
+199,
+"DOS-INPUT-SIZE"
+],
+[
+"medium",
+"security",
+"Bearer token persisted in localStorage",
+"frontend/src/App.tsx",
+17,
+"FRONTEND-TOKEN-STORAGE"
+],
+[
+"medium",
+"security",
+"Container runs as root",
+"Dockerfile",
+25,
+"DOCKER-ROOT-USER"
+],
+[
+"low",
+"best_practice",
+"Non-reproducible frontend install fallback",
+"Dockerfile",
+5,
+"DOCKER-REPRODUCIBLE-BUILD"
+],
+[
+"low",
+"best_practice",
+"Pip hashes in requirements.lock are not enforced",
+"Dockerfile",
+17,
+"DOCKER-HASH-VERIFICATION"
+],
+[
+"low",
+"security",
+"Weak path containment check in static file serving",
+"backend/app.py",
+318,
+"PATH-TRAVERSAL-CHECK"
+],
+[
+"low",
+"style",
+"Unused import",
+"backend/app.py",
+5,
+"UNUSED-IMPORT"
+],
+[
+"low",
+"quality",
+"Duplicated validation and branching in convert()",
+"backend/app.py",
+123,
+"DUPLICATED-CODE"
+],
+[
+"low",
+"style",
+"Misleading decorator name",
+"backend/app.py",
+74,
+"NAMING"
+],
+[
+"low",
+"performance",
+"SQLite connections lack a busy timeout for multi-worker deployments",
+"backend/app.py",
+31,
+"SQLITE-CONCURRENCY"
+],
+[
+"low",
+"quality",
+"Relative data path depends on working directory",
+"backend/app.py",
+16,
+"CONFIG-PATH"
+],
+[
+"low",
+"quality",
+"Session expiry detected by brittle string matching",
+"frontend/src/App.tsx",
+39,
+"ERROR-HANDLING"
+]
+]
+},
+{
+"app": "78c3f7ae-981a-4ba7-8227-97a4e4e04e2c",
+"error": "",
+"truncated": false,
+"seconds": 76.9,
+"findings": [
+[
+"high",
+"security",
+"Answer key exposed through the attempt submission endpoint",
+"backend/app.py",
+203,
+"SEC-ANSWER-KEY-LEAK"
+],
+[
+"high",
+"security",
+"Hardcoded admin password in committed dev script",
+"scripts/dev-start.sh",
+7,
+"SEC-HARDCODED-CREDENTIAL"
+],
+[
+"medium",
+"security",
+"Token 'password fingerprint' is a constant prefix, so tokens are never revoked",
+"backend/db.py",
+186,
+"SEC-TOKEN-REVOCATION"
+],
+[
+"medium",
+"security",
+"No rate limiting or lockout on login and registration",
+"backend/app.py",
+134,
+"SEC-BRUTE-FORCE"
+],
+[
+"low",
+"security",
+"Username enumeration via registration response",
+"backend/app.py",
+111,
+"SEC-USER-ENUMERATION"
+],
+[
+"low",
+"security",
+"Weak password policy",
+"backend/app.py",
+106,
+"SEC-PASSWORD-POLICY"
+],
+[
+"medium",
+"security",
+"Signing secret stored in plaintext in the data directory",
+"data/secret.key",
+1,
+"SEC-SECRET-EXPOSURE"
+],
+[
+"medium",
+"security",
+"Race when generating the signing secret under multiple workers",
+"backend/db.py",
+86,
+"SEC-SECRET-RACE"
+],
+[
+"medium",
+"quality",
+"Seed data can be inserted multiple times under concurrent startup",
+"backend/db.py",
+155,
+"QUALITY-SEED-RACE"
+],
+[
+"medium",
+"security",
+"Auth token stored in localStorage",
+"frontend/src/AuthContext.tsx",
+50,
+"SEC-TOKEN-STORAGE"
+],
+[
+"medium",
+"performance",
+"Unbounded answers list causes N+1 queries",
+"backend/app.py",
+169,
+"PERF-UNBOUNDED-INPUT"
+],
+[
+"low",
+"quality",
+"Database connection leaked on error paths",
+"backend/app.py",
+188,
+"QUALITY-RESOURCE-LEAK"
+],
+[
+"low",
+"quality",
+"Check-then-insert race produces a 500 on duplicate registration",
+"backend/app.py",
+116,
+"QUALITY-UNHANDLED-ERROR"
+],
+[
+"low",
+"best_practice",
+"Container runs as root",
+"Dockerfile",
+25,
+"BP-ROOT-CONTAINER"
+],
+[
+"low",
+"best_practice",
+"Non-reproducible frontend install when no lock file is present",
+"Dockerfile",
+5,
+"BP-REPRODUCIBLE-BUILD"
+],
+[
+"low",
+"security",
+"Hardcoded admin password in test script",
+"scripts/api_test.py",
+76,
+"SEC-HARDCODED-CREDENTIAL"
+],
+[
+"low",
+"quality",
+"Dead loop and weak assertion in API tests",
+"scripts/api_test.py",
+165,
+"QUALITY-DEAD-CODE"
+],
+[
+"low",
+"performance",
+"Attempt history is unpaginated",
+"backend/app.py",
+242,
+"PERF-PAGINATION"
+]
+]
+}
+]
+}

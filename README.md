@@ -160,7 +160,7 @@ Three scripts in `analysis/` re-compute what the paper reports without sharing c
 | Script | Needs | What it does | Writes |
 |---|---|---|---|
 | `verify.py` | numpy, scipy | Re-computes every reported statistic from `data/apps.csv`, `checks.csv` and `probes.csv` and compares it with the paper; permutation p-values over the ten models are exact | `data/verify.json` |
-| `ai_review_analysis.py` | standard library | Compares the LLM-based review of all 300 apps (Claude Haiku 5.5, one request per app, 2-3 December 2026) with the static tools, the scanners, the acceptance checks and the attack probes | `data/ai_review_summary.json` |
+| `ai_review_analysis.py` | standard library | Compares the LLM-based review of all 300 apps (Claude Haiku 5.5, one request per app, 2-3 December 2026) with the static tools, the scanners, the acceptance checks and the attack probes, and measures its stability on a second review of 20 apps | `data/ai_review_summary.json` |
 | `leaderboards.py` | standard library | Relates three LMArena ratings of 8 November 2026 to the outcomes (run `verify.py` first) | `data/leaderboards.json` |
 
 ```
@@ -172,4 +172,6 @@ findings of the AI review (severity, category, title, file, line, rule label, fi
 the description) and the located findings of the 34 other tools. `data/models_covariates.json` holds
 the model metadata and ratings as recorded by the platform, and `data/study_constants.json` the number
 of endpoints per task and the per-token prices recorded for five models. Weakness classes of AI-review
-findings are assigned by keywords in the title and rule label; each app was reviewed once.
+findings are assigned by keywords in the title and rule label. `data/ai_review_rerun.json` holds a
+second review of 20 apps (two per model, seeded sample, same model, prompt and configuration, 3 December
+2026); one of the 20 answers was truncated and is left out of the comparison.
